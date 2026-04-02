@@ -1,0 +1,157 @@
+.impacto-loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(circle at center, rgba(20, 184, 166, 0.12) 0%, rgba(20, 184, 166, 0.04) 22%, transparent 48%),
+    linear-gradient(135deg, #081225 0%, #0b1730 45%, #0f1b34 100%);
+  gap: 1.5rem;
+}
+
+.impacto-loader-svg {
+  width: min(520px, 80vw);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 16px 50px rgba(20, 184, 166, 0.18));
+}
+
+.impacto-text-base,
+.impacto-text-stroke {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 76px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.impacto-text-stroke {
+  fill: transparent;
+  stroke: rgba(45, 212, 191, 0.62);
+  stroke-width: 2;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 16px rgba(45, 212, 191, 0.12));
+}
+
+.liquid-fill-base {
+  animation: liquidBase 2.8s ease-in-out infinite;
+}
+
+.liquid-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.liquid-wave-back {
+  animation: waveBack 3.2s ease-in-out infinite;
+}
+
+.liquid-wave-front {
+  animation: waveFront 2.2s ease-in-out infinite;
+}
+
+.liquid-shine {
+  animation: shineWave 2.2s ease-in-out infinite;
+}
+
+@keyframes waveFront {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(8px) translateY(-2px);
+  }
+  50% {
+    transform: translateX(14px) translateY(1px);
+  }
+  75% {
+    transform: translateX(6px) translateY(-1px);
+  }
+}
+
+@keyframes waveBack {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(-6px) translateY(2px);
+  }
+  50% {
+    transform: translateX(-12px) translateY(0);
+  }
+  75% {
+    transform: translateX(-5px) translateY(1px);
+  }
+}
+
+@keyframes shineWave {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translateX(10px);
+    opacity: 0.58;
+  }
+}
+
+@keyframes liquidBase {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.impacto-loader-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.impacto-loader-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 55%, #0891b2 100%);
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.28);
+  animation: dotBounce 1.2s infinite ease-in-out;
+}
+
+.impacto-loader-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.impacto-loader-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dotBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .impacto-text-base,
+  .impacto-text-stroke {
+    font-size: 58px;
+  }
+
+  .impacto-loader-svg {
+    width: min(420px, 88vw);
+  }
+}
